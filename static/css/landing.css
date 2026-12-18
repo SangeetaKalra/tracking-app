@@ -191,3 +191,86 @@
     .lp-btn { width: 100%; text-align: center; }
     .lp-actions { flex-direction: column; width: 100%; max-width: 320px; }
 }
+
+/* ------------------------------------------------------------------ */
+/* "See how it works" video modal                                      */
+/* ------------------------------------------------------------------ */
+
+.lp-modal {
+    /* The dialog fills the screen; .lp-modal-box is the visible panel. */
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 1.5rem;
+    border: none;
+    background: transparent;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.lp-modal[open] { display: flex; }
+
+.lp-modal::backdrop {
+    background: rgba(14, 23, 51, 0.7);
+    backdrop-filter: blur(3px);
+}
+
+.lp-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    background: #111111;
+    border-radius: 18px;
+    padding: 0.75rem;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.lp-modal-video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000000;
+}
+
+.lp-modal-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.lp-modal-close {
+    position: absolute;
+    top: -0.9rem;
+    right: -0.9rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    border: 1px solid #e6e4df;
+    background: #ffffff;
+    color: #111111;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s, color 0.2s;
+}
+
+.lp-modal-close:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+@media (max-width: 700px) {
+    .lp-modal { padding: 1rem; }
+    .lp-modal-close { top: -0.75rem; right: -0.5rem; }
+}
